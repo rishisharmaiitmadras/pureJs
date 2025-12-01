@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai aur code | DOM
+    </title>
+</head>
+<body style="background-color: #212121; color: azure;">
+    <ul class="language">
+        <li>Javascript</li>
+    </ul>
+    
+</body>
+<script>
+    function addLanguage(langName){
+        const li=document.createElement('li')
+        li.innerHTML=`${langName}`
+        document.querySelector(".language").appendChild(li)
+
+    }
+    addLanguage("Python")
+    addLanguage("Typescript")
+
+    function addOptiLanguage(langname){
+        const li=document.createElement("li")
+
+        li.appendChild(document.createTextNode(langname))
+        //optimise more preferred in companies.
+
+
+        document.querySelector(".language").appendChild(li)
+       
+
+    }
+    addOptiLanguage("goLang")
+
+    //Edit
+    const secondLang= document.querySelector("li:nth-child(2)")
+    //The CSS :nth-child(n) pseudo-class matches any element that is the nth child of its parent.
+
+    // secondLang.innerHTML="Mojo"
+    const newLi=document.createElement('li')
+    newLi.textContent='Mojo'
+    secondLang.replaceWith(newLi)
+
+
+    //edit
+    //javacsript to typescript
+    const firstlang=document.querySelector('li:nth-child(1)');
+
+    const newLijs=document.createElement('li')
+    newLijs.textContent="TYPSCRIPT"
+    firstlang.replaceWith(newLijs)
+
+
+    //remove
+    const lastLang=document.querySelector('li:last-child')
+    lastLang.remove()
+
+</script>
+</html>

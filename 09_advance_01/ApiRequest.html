@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #card{
+            height: 200px;
+            width: 200px;
+            background-color: azure;
+        }
+        #photo{
+            height: 50px;
+            width:50px
+        
+            
+        }
+    </style>
+</head>
+<body style="background-color: #212121;">
+    <div id="card">
+        <img id="photo">
+        <h3 id="followers"></h3>
+    </div>
+
+    
+</body>
+<script>
+    const xhr= new XMLHttpRequest()
+    const requestUrl='https://api.github.com/users/hiteshchoudhary'
+    // api from which two systems is interconnected
+    xhr.open('Get',requestUrl)
+    xhr.onreadystatechange=function(){
+        console.log(xhr.readyState)
+        if(xhr.readyState===4){
+//             //Value	Meaning	Description
+            // 0	UNSENT	xhr object created, but open() not called yet
+            // 1	OPENED	open() called
+            // 2	HEADERS_RECEIVED	send() called; headers received
+            // 3	LOADING	Response is being downloaded (partial data)
+            // 4	DONE	Request finished and response is fully available
+            const data=JSON.parse(this.responseText)// this is responseText's output is in string always we did a JSON.parse() because to convert string to object
+            console.log(data)
+            const followers=document.querySelector('#followers')
+            followers.innerHTML=data.followers
+            const url=data.avatar_url
+            document.querySelector('#photo').src=url
+        }
+            
+    }
+    
+    
+    xhr.send()
+
+
+</script>
+</html>

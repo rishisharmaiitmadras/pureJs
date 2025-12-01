@@ -1,0 +1,61 @@
++++++++++++++++// JAVASCRIPT EXECUTION CONTEXT //+++++++++++++++++++++++++
+
+{}-> GLOBAL EXECUTION CONTEXT  (THIS)
+
+1. GLOBAL EXECUTION CONTEXT
+2. FUNCTIONAL EXECUTION CONTEXT
+3. EVAL EXECUTION CONTEXT
+
+HOW JS CODE EXECUTE 
+
+IT RUN IN TWO PHASE 
+1.--> MEMORY CREATION PHASE OR CREATION PHASE OR MEMORY PHASE (LOCATION ALLOCATE )
+2.EXECUTION PHASE ( IN THIS ADD, MUTLIPLY ANY ARTHIMETIC OR EXECUTION)
+
+
+CODE EXAMPLE
+
+let val1=10
+let val2=5 
+function addNum(num1,num2){
+    let total=num1+num2;
+    return total
+}
+let result1=addNum(val1,val2)
+let result2=addNum(10,2)
+
+STEP 1 - GLOBAL EXECUTION SE RUN HOTA H AUR THIS KE ANDAR ALLOCATE HOTA HOTA
+STEP 2 - MEMORY PHASE OR CREATION PHASE SAARE VARIABLE KO IKHATHA KARKE APNE PASS RAKHA JATA HAI 
+-> VAL1 = UNDEFINED BY DEFAULT RAKHA JATA HAI
+SAME FOR val2
+addNum -> DEFINATION (JITNA BHI FUNCTION KE ANDAR LIKHA H SAB AAYEGA)
+
+result1 -> UNDEFINED
+result2 -> UNDEFINED
+
+// THIS ALL ARE MEMORY DEINED PHASE
+
+
++++++++++++ EXECUTION PHASE +++++++++++++++++++++++++++++++++++++++++++
+
+VAL1 -> 10
+VAL2->5
+ADDNUM MEIN NO EXECUTION
+
+result1 --> ADDNUM --> ALAG SE --> new variable environment + execution
+thread. --> dubara se memory phase and execution phase banega for addNum
+after all execution it itself delete the new variable environment .
+
+Memory phase -> val1-> UNDEFINED , val2 -> undefined , total->undefined 
+
+execution context -> num1-> 10 , num2-> 5, total-> 10+5=15 , 
+after this total means return to global execution context 
+
+
++++++++++++++++++++++++++++CALL STACK ++++++++++++++++++++++++++++++++++++
+
+
+EK KE BAAD EK AANA IF NESTED FUNCTION THEN PEHLE 1ST FUNCTION THEN ANOTHER FUNCTION.
+
+
+

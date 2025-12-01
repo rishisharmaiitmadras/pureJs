@@ -1,0 +1,3 @@
+in querySelectorall gives a type nodelist not array
+
+if you want to change the color then go for forEach or other way not same as array like map and all beacuse it is not array
